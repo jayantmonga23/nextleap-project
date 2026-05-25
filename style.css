@@ -1,0 +1,405 @@
+:root {
+  --bg: #0A0F1E;
+  --bg2: #111827;
+  --card: #1E293B;
+  --card2: #162032;
+
+  --border: #334155;
+  --border2: #2D3F55;
+
+  --teal: #02B290;
+  --teal-dim: rgba(2,178,144,0.12);
+
+  --orange: #E85D04;
+  --orange-dim: rgba(232,93,4,0.12);
+
+  --purple: #7C3AED;
+  --purple-dim: rgba(124,58,237,0.12);
+
+  --white: #F8FAFC;
+  --muted: #94A3B8;
+  --light: #CBD5E1;
+
+  --radius: 10px;
+  --radius-sm: 6px;
+
+  --font: 'DM Sans', sans-serif;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: var(--bg);
+  color: var(--white);
+  font-family: var(--font);
+  min-height: 100vh;
+}
+
+/* LAYOUT */
+
+.app {
+  display: flex;
+  height: 100vh;
+}
+
+.sidebar {
+  width: 220px;
+  background: var(--bg2);
+  border-right: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+}
+
+.main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+/* SIDEBAR */
+
+.sidebar-logo {
+  padding: 20px 16px;
+  border-bottom: 1px solid var(--border);
+}
+
+.logo-badge {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.logo-icon {
+  width: 30px;
+  height: 30px;
+  border-radius: 6px;
+  background: var(--teal);
+  color: #042a24;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+}
+
+.logo-text {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.logo-sub {
+  font-size: 10px;
+  color: var(--muted);
+}
+
+.sidebar-section {
+  padding: 16px 12px;
+}
+
+.sidebar-label {
+  font-size: 10px;
+  color: var(--muted);
+  margin-bottom: 10px;
+  text-transform: uppercase;
+}
+
+.nav-item {
+  padding: 8px 10px;
+  border-radius: var(--radius-sm);
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  cursor: pointer;
+  color: var(--muted);
+  font-size: 13px;
+  margin-bottom: 6px;
+  transition: 0.2s;
+}
+
+.nav-item:hover {
+  background: rgba(255,255,255,0.05);
+  color: var(--white);
+}
+
+.nav-item.active {
+  background: var(--teal-dim);
+  color: var(--teal);
+}
+
+.nav-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.sidebar-footer {
+  margin-top: auto;
+  padding: 16px;
+  border-top: 1px solid var(--border);
+}
+
+.user-chip {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.avatar {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: var(--purple-dim);
+  border: 1px solid var(--purple);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #cbb5ff;
+  font-size: 12px;
+}
+
+/* TOPBAR */
+
+.topbar {
+  height: 60px;
+  background: var(--bg2);
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  padding: 0 20px;
+  gap: 10px;
+}
+
+.topbar-title {
+  flex: 1;
+  font-size: 15px;
+}
+
+.tag-pill {
+  padding: 5px 10px;
+  border-radius: 20px;
+  font-size: 11px;
+  display: flex;
+  gap: 5px;
+  align-items: center;
+}
+
+.tag-orange {
+  background: var(--orange-dim);
+  color: var(--orange);
+}
+
+.tag-teal {
+  background: var(--teal-dim);
+  color: var(--teal);
+}
+
+.tag-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+/* SCENARIO BAR */
+
+.scenario-bar {
+  display: flex;
+  gap: 8px;
+  padding: 12px 20px;
+  border-bottom: 1px solid var(--border);
+}
+
+.scenario-tab {
+  background: transparent;
+  border: 1px solid var(--border);
+  color: var(--muted);
+  padding: 6px 12px;
+  border-radius: 20px;
+  cursor: pointer;
+  font-size: 12px;
+}
+
+.scenario-tab.active {
+  background: var(--teal-dim);
+  color: var(--teal);
+}
+
+/* CHAT */
+
+.chat-area {
+  flex: 1;
+  overflow-y: auto;
+  padding: 24px;
+}
+
+.msg-row {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.msg-row.user {
+  justify-content: flex-end;
+}
+
+.msg-avatar {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--teal);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #042a24;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+.msg-avatar.user {
+  background: var(--purple-dim);
+  border: 1px solid var(--purple);
+  color: #cbb5ff;
+}
+
+.msg-body {
+  max-width: 650px;
+}
+
+.bubble {
+  padding: 14px 16px;
+  border-radius: 12px;
+  line-height: 1.6;
+  font-size: 14px;
+}
+
+.bubble.user {
+  background: var(--purple-dim);
+  border: 1px solid rgba(124,58,237,0.3);
+}
+
+.bubble.claude {
+  background: var(--card);
+  border: 1px solid var(--border);
+}
+
+/* CLARITY LAYER */
+
+.clarity-wrapper {
+  margin-top: 10px;
+  background: var(--card2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+.clarity-header {
+  padding: 12px 14px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.clarity-header-left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.clarity-badge {
+  background: var(--teal-dim);
+  color: var(--teal);
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-size: 11px;
+}
+
+.clarity-label {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.cl-summary-row {
+  padding: 10px 14px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.cl-summary-item {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.cl-summary-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+}
+
+.teal {
+  background: var(--teal);
+}
+
+.orange {
+  background: var(--orange);
+}
+
+/* INPUT */
+
+.input-bar {
+  padding: 16px 20px;
+  border-top: 1px solid var(--border);
+  background: var(--bg2);
+}
+
+.input-inner {
+  display: flex;
+  gap: 10px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 10px;
+}
+
+textarea {
+  flex: 1;
+  background: transparent;
+  border: none;
+  outline: none;
+  resize: none;
+  color: var(--white);
+  font-family: var(--font);
+}
+
+.send-btn {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: none;
+  background: var(--teal);
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.input-hints {
+  display: flex;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.hint-chip {
+  padding: 5px 10px;
+  border-radius: 20px;
+  background: rgba(255,255,255,0.05);
+  border: 1px solid var(--border);
+  font-size: 11px;
+  color: var(--muted);
+  cursor: pointer;
+}

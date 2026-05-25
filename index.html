@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ClarityLayer — Interactive Prototype</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=DM+Serif+Display&display=swap" rel="stylesheet">
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<div class="app">
+
+  <!-- SIDEBAR -->
+  <div class="sidebar">
+    <div class="sidebar-logo">
+      <div class="logo-badge">
+        <div class="logo-icon">C</div>
+        <div>
+          <div class="logo-text">Claude</div>
+          <div class="logo-sub">with ClarityLayer™</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="sidebar-section">
+      <div class="sidebar-label">Conversations</div>
+
+      <div class="nav-item active">
+        <div class="nav-dot"></div>
+        Cover Letter Help
+      </div>
+
+      <div class="nav-item">
+        <div class="nav-dot"></div>
+        Market Research
+      </div>
+
+      <div class="nav-item">
+        <div class="nav-dot"></div>
+        Case Study Analysis
+      </div>
+    </div>
+
+    <div class="sidebar-section">
+      <div class="sidebar-label">Recent</div>
+
+      <div class="nav-item">
+        <div class="nav-dot"></div>
+        SQL debugging
+      </div>
+
+      <div class="nav-item">
+        <div class="nav-dot"></div>
+        Competitor analysis
+      </div>
+
+      <div class="nav-item">
+        <div class="nav-dot"></div>
+        Resume review
+      </div>
+
+      <div class="nav-item">
+        <div class="nav-dot"></div>
+        Architecture decision
+      </div>
+    </div>
+
+    <div class="sidebar-footer">
+      <div class="user-chip">
+        <div class="avatar">JM</div>
+
+        <div>
+          <div class="user-name">Jayant Monga</div>
+          <div class="user-role">Product Student</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MAIN -->
+  <div class="main">
+
+    <!-- TOPBAR -->
+    <div class="topbar">
+      <div class="topbar-title">
+        Cover Letter — McKinsey Application
+      </div>
+
+      <div class="tag-pill tag-orange">
+        <div class="tag-dot"></div>
+        High Stakes
+      </div>
+
+      <div class="tag-pill tag-teal">
+        <div class="tag-dot"></div>
+        ClarityLayer On
+      </div>
+    </div>
+
+    <!-- SCENARIO TABS -->
+    
+
+    <div class="scenario-bar">
+
+   <button class="scenario-tab active"
+    onclick="loadScenario('cover', this)">
+    📄 Cover Letter
+  </button>
+
+  <button class="scenario-tab"
+    onclick="loadScenario('research', this)">
+    🔍 Market Research
+  </button>
+
+  <button class="scenario-tab"
+    onclick="loadScenario('conflict', this)">
+    ⚠️ Conflicting Outputs
+  </button>
+
+  <button class="scenario-tab"
+    onclick="loadScenario('reflection', this)">
+    🔄 Reflection Mode
+  </button>
+
+</div>
+
+    <!-- CHAT AREA -->
+    <div class="chat-area" id="chat-area">
+
+      <!-- USER MESSAGE -->
+      <div class="msg-row user">
+
+        <div class="msg-body">
+          <div class="bubble user">
+            Write me a strong cover letter for McKinsey. I have 3 years at BCG.
+          </div>
+        </div>
+
+        <div class="msg-avatar user">
+          JM
+        </div>
+
+      </div>
+
+      <!-- AI MESSAGE -->
+      <div class="msg-row">
+
+        <div class="msg-avatar claude">
+          C
+        </div>
+
+        <div class="msg-body">
+
+          <div class="bubble claude">
+
+            <p>
+              Here's a strong cover letter draft for your McKinsey application.
+            </p>
+
+            <p>
+              I highlighted your BCG consulting experience, MBA positioning,
+              and leadership narrative.
+            </p>
+
+          </div>
+
+          <!-- CLARITY LAYER -->
+          <div class="clarity-wrapper">
+
+            <div class="clarity-header">
+
+              <div class="clarity-header-left">
+
+                <div class="clarity-badge">
+                  ◈ ClarityLayer
+                </div>
+
+                <span class="clarity-label">
+                  See evaluation notes
+                </span>
+
+              </div>
+
+              <div class="clarity-toggle">
+                Expand ▾
+              </div>
+
+            </div>
+
+            <div class="cl-summary-row">
+
+              <div class="cl-summary-item">
+                <div class="cl-summary-dot teal"></div>
+                3 assumptions
+              </div>
+
+              <span>|</span>
+
+              <div class="cl-summary-item">
+                <div class="cl-summary-dot orange"></div>
+                2 uncertainty zones
+              </div>
+
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- INPUT -->
+    <div class="input-bar">
+
+      <div class="input-inner">
+
+        <textarea
+          placeholder="Ask a follow-up..."
+          rows="1"
+        ></textarea>
+
+        <button class="send-btn">
+          ↑
+        </button>
+
+      </div>
+
+      <div class="input-hints">
+
+        <div class="hint-chip">
+          Make the opening stronger
+        </div>
+
+        <div class="hint-chip">
+          Verify metrics
+        </div>
+
+        <div class="hint-chip">
+          Reflection mode
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+</div>
+
+<!-- JavaScript -->
+<script src="script.js"></script>
+
+</body>
+</html>
